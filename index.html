@@ -1,40 +1,181 @@
+
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>متجري بالواقع المعزز - M-TAHA</title>
-    <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
-    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار English Together</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#071b38,#075985);
+color:white;text-align:center;padding:15px;
+}
+.container{
+max-width:550px;margin:auto;background:#fff;
+color:#172554;padding:22px;border-radius:20px;
+box-shadow:0 5px 25px #0005;
+}
+h2{color:#0284c7}
+.question{
+background:#eff6ff;padding:15px;
+border-radius:12px;margin:15px 0;
+}
+button{
+display:block;width:100%;padding:13px;
+margin:9px 0;border:0;border-radius:10px;
+background:#e0f2fe;color:#075985;
+font-size:16px;font-weight:bold;cursor:pointer;
+}
+button:hover{background:#bae6fd}
+button:disabled{cursor:default;opacity:1}
+.correct{background:#16a34a!important;color:white}
+.wrong{background:#dc2626!important;color:white}
+#next,#send{
+background:#0284c7;color:white;
+}
+#result{font-size:20px;font-weight:bold;margin:15px}
+input{
+width:90%;padding:12px;border:1px solid #aaa;
+border-radius:8px;font-size:16px;
+}
+</style>
 </head>
+<body>
+<div class="container">
+<h2>🌟 English Together 🌟</h2>
+<h3>اختبار المحاضرة الأولى</h3>
+<p>اختبر معلوماتك في أساسيات اللغة الإنجليزية</p>
 
-<body style="margin: 0; overflow: hidden;">
-    <a-scene 
-        embedded 
-        arjs="sourceType: webcam; debugUIEnabled: false;" 
-        vr-mode-ui="enabled: false">
-        
-        <a-marker preset="hiro">
-            
-            <a-box 
-                position="0 0.5 0" 
-                material="color: #059669; opacity: 0.9;" 
-                animation="property: rotation; to: 0 360 0; loop: true; dur: 4000">
-            </a-box>
-            
-            <a-text 
-                value="M-TAHA STORE" 
-                position="0 1.2 0" 
-                color="#059669" 
-                align="center" 
-                rotation="-90 0 0" 
-                scale="1.2 1.2 1.2">
-            </a-text>
+<div id="intro">
+<input id="student" placeholder="اكتب اسمك هنا">
+<button onclick="start()">🚀 ابدأ الاختبار</button>
+</div>
 
-        </a-marker>
+<div id="quiz" style="display:none">
+<p id="progress"></p>
+<div class="question">
+<h3 id="q"></h3>
+<div id="answers"></div>
+</div>
+<p id="feedback"></p>
+<button id="next" onclick="next()" style="display:none">السؤال التالي ➡️</button>
+</div>
 
-        <a-entity camera></a-entity>
-        
-    </a-scene>
+<div id="final" style="display:none">
+<h2>🎉 انتهى الاختبار!</h2>
+<div id="result"></div>
+<p id="message"></p>
+<button id="send" onclick="sendResult()">📲 إرسال النتيجة إلى واتساب</button>
+</div>
+</div>
+
+<script>
+const questions=[
+{q:"What does Hello mean?",a:["مرحباً","وداعاً","شكراً"],c:0},
+{q:"How are you?",a:["ما اسمك؟","كيف حالك؟","أين أنت؟"],c:1},
+{q:"What is your name?",a:["كم عمرك؟","أين تسكن؟","ما اسمك؟"],c:2},
+{q:"Choose the correct answer: I ___ a student.",a:["am","is","are"],c:0},
+{q:"What does Good morning mean?",a:["مساء الخير","صباح الخير","تصبح على خير"],c:1},
+{q:"Choose the correct pronoun for Ahmed.",a:["She","It","He"],c:2},
+{q:"What is the opposite of Good?",a:["Bad","Happy","Nice"],c:0},
+{q:"Choose the correct sentence.",a:["She are happy","She is happy","She am happy"],c:1},
+{q:"What does Thank you mean?",a:["عفواً","من فضلك","شكراً لك"],c:2},
+{q:"How do you say أنا طالب in English?",a:["I am a student","You are student","He is a student"],c:0}
+];
+
+let index=0,score=0,studentName="";
+let locked=false;
+
+function start(){
+studentName=document.getElementById("student").value.trim();
+if(!studentName){alert("الرجاء كتابة اسمك أولاً");return;}
+document.getElementById("intro").style.display="none";
+document.getElementById("quiz").style.display="block";
+showQuestion();
+}
+
+function showQuestion(){
+locked=false;
+let item=questions[index];
+document.getElementById("progress").textContent=
+"السؤال "+(index+1)+" من "+questions.length;
+document.getElementById("q").textContent=item.q;
+document.getElementById("feedback").textContent="";
+document.getElementById("next").style.display="none";
+let html="";
+item.a.forEach((answer,i)=>{
+html+=`<button onclick="answer(${i},this)">${answer}</button>`;
+});
+document.getElementById("answers").innerHTML=html;
+}
+
+function bell(){
+try{
+let ctx=new (window.AudioContext||window.webkitAudioContext)();
+let osc=ctx.createOscillator();
+let gain=ctx.createGain();
+osc.connect(gain);gain.connect(ctx.destination);
+osc.frequency.value=880;
+gain.gain.value=.15;
+osc.start();
+osc.stop(ctx.currentTime+.25);
+}catch(e){}
+}
+
+function answer(choice,btn){
+if(locked)return;
+locked=true;
+let item=questions[index];
+let buttons=document.querySelectorAll("#answers button");
+buttons.forEach((b,i)=>{
+b.disabled=true;
+if(i===item.c)b.classList.add("correct");
+});
+if(choice===item.c){
+score++;
+bell();
+document.getElementById("feedback").textContent="✅ إجابة صحيحة! ممتاز!";
+}else{
+btn.classList.add("wrong");
+document.getElementById("feedback").textContent=
+"❌ إجابة غير صحيحة. الإجابة الصحيحة: "+item.a[item.c];
+}
+document.getElementById("next").style.display="block";
+document.getElementById("next").textContent=
+index===questions.length-1?"عرض النتيجة 🏆":"السؤال التالي ➡️";
+}
+
+function next(){
+index++;
+if(index<questions.length){
+showQuestion();
+}else{
+document.getElementById("quiz").style.display="none";
+document.getElementById("final").style.display="block";
+document.getElementById("result").textContent=
+studentName+" | "+score+" من 10";
+let msg=score>=8?"ممتاز جداً! 🌟":
+score>=5?"أداء جيد، واصل التعلم 💪":
+"لا تستسلم، أعد المحاولة 📚";
+document.getElementById("message").textContent=msg;
+}
+}
+
+function sendResult(){
+let percentage=score*10;
+let message=
+"🌟 English Together\n"+
+"اختبار المحاضرة الأولى\n"+
+"اسم الطالب: "+studentName+"\n"+
+"النتيجة: "+score+"/10\n"+
+"النسبة: "+percentage+"%\n"+
+"بالتوفيق للجميع ❤️";
+let url="https://wa.me/0999240574?text="+encodeURIComponent(message);
+// تحويل الرقم السوداني إلى الصيغة الدولية
+url="https://wa.me/249999240574?text="+encodeURIComponent(message);
+window.open(url,"_blank");
+}
+</script>
 </body>
 </html>
