@@ -3,177 +3,223 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>اختبار English Together</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Together Quiz 2</title>
 <style>
+*{box-sizing:border-box}
 body{
-font-family:Arial,sans-serif;
-background:linear-gradient(135deg,#071b38,#075985);
-color:white;text-align:center;padding:15px;
+margin:0;padding:15px;
+font-family:Tahoma,Arial;
+background:linear-gradient(135deg,#092b59,#0879a8);
+color:#17345c
 }
 .container{
-max-width:550px;margin:auto;background:#fff;
-color:#172554;padding:22px;border-radius:20px;
-box-shadow:0 5px 25px #0005;
+max-width:600px;margin:15px auto;
+background:white;border-radius:22px;
+padding:20px;box-shadow:0 8px 30px #001a3b66
 }
-h2{color:#0284c7}
+header{text-align:center;color:#124b91}
+.flag{font-size:42px}
+h1{margin:8px}
+.subtitle{color:#e9a900;font-weight:bold}
+.info{
+background:#eaf5ff;padding:12px;
+border-radius:12px;text-align:center;margin:15px 0
+}
 .question{
-background:#eff6ff;padding:15px;
-border-radius:12px;margin:15px 0;
+background:#f4f8ff;padding:15px;
+border-radius:14px;margin:15px 0;
+border-right:5px solid #1685d1
+}
+.question h3{font-size:16px}
+.option{
+display:block;background:white;padding:12px;
+margin:8px 0;border:1px solid #cbd9ec;
+border-radius:10px;cursor:pointer;
+direction:ltr;text-align:left;font-size:16px
+}
+.option:has(input:checked){
+background:#dceeff;border-color:#167bd0
 }
 button{
-display:block;width:100%;padding:13px;
-margin:9px 0;border:0;border-radius:10px;
-background:#e0f2fe;color:#075985;
-font-size:16px;font-weight:bold;cursor:pointer;
+width:100%;padding:15px;border:0;
+border-radius:12px;background:#0877c9;
+color:white;font-size:18px;font-weight:bold;
+cursor:pointer;margin-top:12px
 }
-button:hover{background:#bae6fd}
-button:disabled{cursor:default;opacity:1}
-.correct{background:#16a34a!important;color:white}
-.wrong{background:#dc2626!important;color:white}
-#next,#send{
-background:#0284c7;color:white;
+.whatsapp{background:#159b50}
+#result{
+display:none;text-align:center;
+background:#e8f8ed;padding:20px;
+border-radius:15px;margin-top:20px
 }
-#result{font-size:20px;font-weight:bold;margin:15px}
-input{
-width:90%;padding:12px;border:1px solid #aaa;
-border-radius:8px;font-size:16px;
-}
+.score{font-size:38px;color:#087c42;font-weight:bold}
+footer{text-align:center;color:#65758a;margin-top:22px}
 </style>
 </head>
 <body>
 <div class="container">
-<h2>🌟 English Together 🌟</h2>
-<h3>اختبار المحاضرة الأولى</h3>
-<p>اختبر معلوماتك في أساسيات اللغة الإنجليزية</p>
 
-<div id="intro">
-<input id="student" placeholder="اكتب اسمك هنا">
-<button onclick="start()">🚀 ابدأ الاختبار</button>
+<header>
+<div class="flag">🇬🇧 📚</div>
+<h1>English Together</h1>
+<div class="subtitle">Learn • Practice • Speak</div>
+<h2>اختبار المحاضرة الثانية</h2>
+<p>Pronouns & Verb To Be</p>
+</header>
+
+<div class="info">
+🎯 10 أسئلة تفاعلية
+<br>اختبر معلوماتك واحصل على نتيجتك!
 </div>
 
-<div id="quiz" style="display:none">
-<p id="progress"></p>
-<div class="question">
-<h3 id="q"></h3>
-<div id="answers"></div>
-</div>
-<p id="feedback"></p>
-<button id="next" onclick="next()" style="display:none">السؤال التالي ➡️</button>
-</div>
+<form id="quiz">
+<label><b>👤 اكتب اسمك:</b></label>
+<input id="studentName" required
+placeholder="اسم الطالب"
+style="width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:10px;font-size:16px">
 
-<div id="final" style="display:none">
+<div id="questions"></div>
+<button type="submit">🏆 تصحيح الاختبار وإظهار النتيجة</button>
+</form>
+
+<div id="result">
 <h2>🎉 انتهى الاختبار!</h2>
-<div id="result"></div>
-<p id="message"></p>
-<button id="send" onclick="sendResult()">📲 إرسال النتيجة إلى واتساب</button>
+<div class="score" id="score"></div>
+<h3 id="message"></h3>
+<p id="details"></p>
+<button class="whatsapp" onclick="sendWhatsApp()">
+📲 إرسال النتيجة إلى المدرب عبر واتساب
+</button>
+<button onclick="location.reload()">🔄 إعادة الاختبار</button>
 </div>
+
+<footer>
+👨‍🏫 المدرب: محمد طه عطا المنان
+<br>English Together ❤️
+</footer>
 </div>
 
 <script>
 const questions=[
-{q:"What does Hello mean?",a:["مرحباً","وداعاً","شكراً"],c:0},
-{q:"How are you?",a:["ما اسمك؟","كيف حالك؟","أين أنت؟"],c:1},
-{q:"What is your name?",a:["كم عمرك؟","أين تسكن؟","ما اسمك؟"],c:2},
-{q:"Choose the correct answer: I ___ a student.",a:["am","is","are"],c:0},
-{q:"What does Good morning mean?",a:["مساء الخير","صباح الخير","تصبح على خير"],c:1},
-{q:"Choose the correct pronoun for Ahmed.",a:["She","It","He"],c:2},
-{q:"What is the opposite of Good?",a:["Bad","Happy","Nice"],c:0},
-{q:"Choose the correct sentence.",a:["She are happy","She is happy","She am happy"],c:1},
-{q:"What does Thank you mean?",a:["عفواً","من فضلك","شكراً لك"],c:2},
-{q:"How do you say أنا طالب in English?",a:["I am a student","You are student","He is a student"],c:0}
+{q:"1. اختر الضمير الذي يعني (أنا):",
+o:["You","I","He","They"],a:1},
+{q:"2. أكمل: I ___ a student.",
+o:["Is","Are","Am","Be"],a:2},
+{q:"3. أكمل: She ___ beautiful.",
+o:["Am","Are","Is","Be"],a:2},
+{q:"4. الضمير He يعني:",
+o:["هي","نحن","هو","هم"],a:2},
+{q:"5. أكمل: They ___ friends.",
+o:["Is","Am","Are","Be"],a:2},
+{q:"6. أي ضمير نستخدم معه AM؟",
+o:["He","I","They","She"],a:1},
+{q:"7. اختر الجملة الصحيحة:",
+o:["I is happy.","She are happy.","They am happy.","We are happy."],a:3},
+{q:"8. ما معنى We؟",
+o:["أنا","أنت","نحن","هم"],a:2},
+{q:"9. أكمل: He ___ a teacher.",
+o:["Are","Am","Is","Be"],a:2},
+{q:"10. كيف نقول (أنا لست متعباً)؟",
+o:["I am not tired.","I is not tired.","I are tired.","I not am tired."],a:0}
 ];
 
-let index=0,score=0,studentName="";
-let locked=false;
+let finalScore=0;
+let correct=0;
+let wrong=0;
+let student="";
 
-function start(){
-studentName=document.getElementById("student").value.trim();
-if(!studentName){alert("الرجاء كتابة اسمك أولاً");return;}
-document.getElementById("intro").style.display="none";
-document.getElementById("quiz").style.display="block";
-showQuestion();
-}
+const area=document.getElementById("questions");
 
-function showQuestion(){
-locked=false;
-let item=questions[index];
-document.getElementById("progress").textContent=
-"السؤال "+(index+1)+" من "+questions.length;
-document.getElementById("q").textContent=item.q;
-document.getElementById("feedback").textContent="";
-document.getElementById("next").style.display="none";
-let html="";
-item.a.forEach((answer,i)=>{
-html+=`<button onclick="answer(${i},this)">${answer}</button>`;
+questions.forEach((q,i)=>{
+let div=document.createElement("div");
+div.className="question";
+div.innerHTML=`<h3>${q.q}</h3>`;
+q.o.forEach((op,j)=>{
+div.innerHTML+=`
+<label class="option">
+<input type="radio" name="q${i}" value="${j}" required>
+${String.fromCharCode(65+j)}. ${op}
+</label>`;
 });
-document.getElementById("answers").innerHTML=html;
-}
+area.appendChild(div);
+});
 
 function bell(){
 try{
-let ctx=new (window.AudioContext||window.webkitAudioContext)();
+let ctx=new(window.AudioContext||window.webkitAudioContext)();
 let osc=ctx.createOscillator();
 let gain=ctx.createGain();
-osc.connect(gain);gain.connect(ctx.destination);
-osc.frequency.value=880;
-gain.gain.value=.15;
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.frequency.value=850;
+gain.gain.value=.12;
 osc.start();
-osc.stop(ctx.currentTime+.25);
+osc.stop(ctx.currentTime+.2);
 }catch(e){}
 }
 
-function answer(choice,btn){
-if(locked)return;
-locked=true;
-let item=questions[index];
-let buttons=document.querySelectorAll("#answers button");
-buttons.forEach((b,i)=>{
-b.disabled=true;
-if(i===item.c)b.classList.add("correct");
+document.getElementById("quiz").onsubmit=function(e){
+e.preventDefault();
+
+student=document.getElementById("studentName").value.trim();
+if(!student)return;
+
+correct=0;
+wrong=0;
+
+questions.forEach((q,i)=>{
+let selected=document.querySelector(
+`input[name="q${i}"]:checked`
+);
+if(selected && Number(selected.value)===q.a){
+correct++;
+}else{
+wrong++;
+}
 });
-if(choice===item.c){
-score++;
-bell();
-document.getElementById("feedback").textContent="✅ إجابة صحيحة! ممتاز!";
-}else{
-btn.classList.add("wrong");
-document.getElementById("feedback").textContent=
-"❌ إجابة غير صحيحة. الإجابة الصحيحة: "+item.a[item.c];
-}
-document.getElementById("next").style.display="block";
-document.getElementById("next").textContent=
-index===questions.length-1?"عرض النتيجة 🏆":"السؤال التالي ➡️";
-}
 
-function next(){
-index++;
-if(index<questions.length){
-showQuestion();
-}else{
+finalScore=correct;
+
+if(correct>0)bell();
+
 document.getElementById("quiz").style.display="none";
-document.getElementById("final").style.display="block";
-document.getElementById("result").textContent=
-studentName+" | "+score+" من 10";
-let msg=score>=8?"ممتاز جداً! 🌟":
-score>=5?"أداء جيد، واصل التعلم 💪":
-"لا تستسلم، أعد المحاولة 📚";
-document.getElementById("message").textContent=msg;
-}
-}
+document.getElementById("result").style.display="block";
+document.getElementById("score").textContent=correct+" / 10";
 
-function sendResult(){
-let percentage=score*10;
-let message=
-"🌟 English Together\n"+
-"اختبار المحاضرة الأولى\n"+
-"اسم الطالب: "+studentName+"\n"+
-"النتيجة: "+score+"/10\n"+
-"النسبة: "+percentage+"%\n"+
-"بالتوفيق للجميع ❤️";
-let url="https://wa.me/0999240574?text="+encodeURIComponent(message);
-// تحويل الرقم السوداني إلى الصيغة الدولية
-url="https://wa.me/249999240574?text="+encodeURIComponent(message);
+let msg="";
+if(correct===10)msg="🏆 ممتاز! بطل اللغة الإنجليزية!";
+else if(correct>=8)msg="🌟 رائع جداً! استمر!";
+else if(correct>=6)msg="👏 جيد! واصل التدريب.";
+else if(correct>=4)msg="💪 راجع المحاضرة وحاول مجدداً.";
+else msg="❤️ لا تستسلم، التعلم يحتاج للممارسة.";
+
+document.getElementById("message").textContent=msg;
+document.getElementById("details").textContent=
+"الصحيحة: "+correct+" | الخاطئة: "+wrong;
+
+window.scrollTo({top:0,behavior:"smooth"});
+};
+
+function sendWhatsApp(){
+
+const phone="249999240574";
+
+const message=
+"🇬🇧 English Together\n"+
+"📚 نتيجة اختبار المحاضرة الثانية\n"+
+"━━━━━━━━━━━━\n"+
+"👤 اسم الطالب: "+student+"\n"+
+"🎯 الدرجة: "+finalScore+" من 10\n"+
+"✅ الإجابات الصحيحة: "+correct+"\n"+
+"❌ الإجابات الخاطئة: "+wrong+"\n"+
+"━━━━━━━━━━━━\n"+
+"👨‍🏫 المدرب: محمد طه عطا المنان\n"+
+"شكراً لمشاركتك ❤️";
+
+const url="https://wa.me/"+phone+
+"?text="+encodeURIComponent(message);
+
 window.open(url,"_blank");
 }
 </script>
