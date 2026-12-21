@@ -3,403 +3,394 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>English Together - Lesson 2</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Together - Quiz 3</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:15px;
- font-family:Tahoma,Arial;
- background:linear-gradient(135deg,#071c40,#075a91,#08a3bb);
- min-height:100vh;color:#17345c
+ margin:0;padding:14px;font-family:Tahoma,Arial;
+ background:linear-gradient(145deg,#101b49,#174b83,#087e86);
+ color:white;min-height:100vh
 }
-.container{
- max-width:550px;margin:20px auto;
- background:white;border-radius:24px;
- padding:22px;box-shadow:0 10px 35px #00152e77
+.app{max-width:650px;margin:auto}
+.card{
+ background:white;color:#17344b;border-radius:22px;
+ padding:20px;margin:12px 0;box-shadow:0 8px 25px #0004
 }
-header{text-align:center}
-.logo{font-size:48px}
-h1{color:#0877bb;margin:8px}
-.subtitle{color:#e6a400;font-weight:bold}
-.tag{
- background:#e7f5ff;padding:10px;
- border-radius:12px;margin:15px 0;text-align:center
+.hero{
+ text-align:center;padding:23px 12px;
+ background:linear-gradient(135deg,#ffcf38,#ff851b);
+ color:#19364b;border-radius:20px
 }
+.flag{font-size:45px}
+h1{font-size:24px;margin:7px}
+.sub{font-size:14px}
 input{
- width:100%;padding:15px;border:2px solid #d5e4f2;
+ width:100%;padding:15px;border:2px solid #dce5ec;
  border-radius:12px;font-size:17px;margin:12px 0
 }
 button{
- width:100%;padding:15px;border:0;
- border-radius:12px;background:#087bc0;
- color:white;font-size:17px;font-weight:bold;
- margin-top:12px;cursor:pointer
+ border:0;border-radius:13px;padding:14px;
+ font-size:16px;font-weight:bold;cursor:pointer;
+ transition:.2s
 }
-button:disabled{opacity:.5}
-.green{background:#159b50}
-.whatsapp{background:#16a05b}
-#game,#result{display:none}
-.progress-info{
- display:flex;justify-content:space-between;
- font-weight:bold;margin:15px 0
-}
-.progress{
- height:12px;background:#e4edf5;
- border-radius:20px;overflow:hidden
-}
-#bar{
- height:100%;width:0%;
- background:linear-gradient(90deg,#00b8cf,#087bc0);
- transition:.3s
-}
-.question{
- background:#eef7ff;border-radius:15px;
- padding:18px;margin-top:20px;
- border-right:5px solid #078bc5
-}
-.question h3{font-size:18px;line-height:1.7}
-.en{
- direction:ltr;text-align:center;
- font-size:21px;font-weight:bold;color:#0877bb
-}
+button:active{transform:scale(.97)}
+.primary{background:#087e86;color:white;width:100%}
+.gold{background:#ffb820;color:#183047;width:100%}
 .option{
- display:block;width:100%;text-align:left;
- direction:ltr;background:white;
- color:#17345c;border:2px solid #dbe6ef;
- padding:14px;border-radius:12px;
- margin:10px 0;font-size:16px
+ width:100%;display:block;text-align:right;
+ background:#f0f5f8;color:#17344b;
+ border:2px solid #e0e8ed;margin:10px 0;
+ padding:15px;border-radius:13px
 }
-.option.correct{
- background:#d8f8e3;border-color:#159b50;color:#08753c
+.option.good{background:#d7f7df;border-color:#13a34a}
+.option.bad{background:#ffe0e0;border-color:#e34b4b}
+.option:disabled{cursor:default;opacity:1}
+.topline{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.stat{
+ background:#eaf4f5;padding:10px 13px;border-radius:10px;
+ font-weight:bold;color:#08735d
 }
-.option.wrong{
- background:#ffe1e1;border-color:#e34343;color:#a92323
-}
-.option:disabled{opacity:1;cursor:default}
-#feedback{
- display:none;padding:13px;border-radius:12px;
- margin-top:15px;font-weight:bold;line-height:1.7
-}
-#result{
- text-align:center;background:#effaf3;
- padding:20px;border-radius:16px;margin-top:20px
-}
-.score{
- font-size:48px;color:#07884b;font-weight:bold;
- margin:15px
-}
-footer{text-align:center;color:#718096;font-size:13px;margin-top:22px}
+.track{height:12px;background:#e4e8ed;border-radius:20px;margin:15px 0;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#ffb31c,#0eaa70);transition:.4s}
+#question{font-size:19px;line-height:1.9}
+#feedback{padding:13px;border-radius:12px;margin-top:12px;line-height:1.8;display:none}
+#hint{background:#fff6d9;color:#795000;padding:12px;border-radius:10px;margin:12px 0;display:none}
+#game,#result,#review{display:none}
+.center{text-align:center}
+.bigscore{font-size:54px;color:#078d6a;font-weight:bold}
+.small{color:#71818c;font-size:13px}
+.badge{background:#e9f7f1;color:#08775b;padding:8px;border-radius:30px;display:inline-block}
+.timer{color:#d97706}
+.footer{text-align:center;font-size:13px;padding:18px;color:#d6e8ef}
+.review-item{border-bottom:1px solid #ddd;padding:12px 0;line-height:1.8}
 </style>
 </head>
 <body>
+<div class="app">
 
-<div class="container">
-
-<header>
-<div class="logo">🇬🇧 📚</div>
-<h1>English Together</h1>
-<div class="subtitle">Learn • Practice • Speak</div>
-<h2>اختبار المحاضرة الثانية</h2>
-<p>Pronouns & Verb To Be</p>
-</header>
-
-<div class="tag">
-🌟 تعلّم الإنجليزية خطوة بخطوة
-<br>اختبر نفسك واستمتع بالتحدي!
+<div class="hero">
+ <div class="flag">🇬🇧 📚</div>
+ <h1>English Together</h1>
+ <div class="sub">Learn • Practice • Speak</div>
+ <h2>اختبار المحاضرة الثالثة</h2>
+ <p>Present Simple Tense</p>
+ <p>🧠 اختبر معلوماتك واجمع النقاط! 🏆</p>
 </div>
 
-<!-- البداية -->
-<div id="start">
-<h3>👤 أدخل اسمك لبدء الاختبار</h3>
-<input id="student" type="text" placeholder="اكتب اسمك هنا">
-<button onclick="startQuiz()">🚀 ابدأ الاختبار</button>
+<div class="card" id="start">
+ <h2>🚀 أهلاً بك يا بطل!</h2>
+ <p>اختبر فهمك للمضارع البسيط في اللغة الإنجليزية.</p>
+ <p>🎯 10 أسئلة متنوعة</p>
+ <p>⭐ 10 نقاط لكل إجابة صحيحة</p>
+ <p>🔔 مؤثرات صوتية وتشجيعية</p>
+ <p>💡 تلميحات تعليمية</p>
+ <p>📲 إرسال النتيجة للمدرب بعد انتهاء الاختبار.</p>
+ <label><b>اسم المتدرب:</b></label>
+ <input id="name" type="text" placeholder="اكتب اسمك هنا">
+ <button class="primary" onclick="startGame()">ابدأ الاختبار 🚀</button>
 </div>
 
-<!-- الأسئلة -->
-<div id="game">
-
-<div class="progress-info">
-<span id="counter">السؤال 1 من 10</span>
-<span id="points">⭐ 0</span>
+<div id="game" class="card">
+ <div class="topline">
+  <span class="stat" id="number">السؤال 1/10</span>
+  <span class="stat">⭐ <span id="points">0</span></span>
+  <span class="stat timer">⏱️ <span id="time">30</span></span>
+ </div>
+ <div class="track"><div id="bar"></div></div>
+ <div class="center"><span class="badge">🇬🇧 English Grammar Challenge</span></div>
+ <h2 id="question"></h2>
+ <div id="options"></div>
+ <button class="gold" onclick="showHint()">💡 أحتاج تلميحاً</button>
+ <div id="hint"></div>
+ <div id="feedback"></div>
+ <button class="primary" id="next" style="display:none" onclick="nextQuestion()">السؤال التالي ←</button>
+ <p class="small center">English Together ❤️</p>
 </div>
 
-<div class="progress"><div id="bar"></div></div>
-
-<div class="question">
-<h3 id="question"></h3>
-<div class="en" id="translation"></div>
-<div id="options"></div>
+<div id="result" class="card center">
+ <h2>🎉 انتهى الاختبار!</h2>
+ <div style="font-size:45px">🏆🇬🇧</div>
+ <div class="bigscore" id="finalScore">0/100</div>
+ <h2 id="grade"></h2>
+ <p id="summary"></p>
+ <div class="track"><div id="finalBar"></div></div>
+ <p id="sendStatus">📲 جاري فتح واتساب لإرسال نتيجتك...</p>
+ <button class="primary" onclick="sendResult()">📲 إرسال النتيجة للمدرب</button>
+ <button class="gold" onclick="showReview()">📖 مراجعة الإجابات</button>
+ <button class="primary" onclick="location.reload()">🔄 إعادة الاختبار</button>
 </div>
 
-<div id="feedback"></div>
-
-<button id="next" onclick="nextQuestion()" disabled>
-السؤال التالي ➡️
-</button>
-
+<div id="review" class="card">
+ <h2>📖 مراجعة الإجابات</h2>
+ <div id="reviewList"></div>
+ <button class="primary" onclick="sendResult()">📲 إرسال النتيجة واتساب</button>
 </div>
 
-<!-- النتيجة -->
-<div id="result">
-<div style="font-size:55px">🏆🎉</div>
-<h2>مبروك! انتهى الاختبار</h2>
-<div id="studentResult"></div>
-<div class="score" id="finalScore"></div>
-<h3 id="message"></h3>
-<p id="percentage"></p>
-
-<button class="whatsapp" onclick="sendResult()">
-📲 إرسال نتيجتي إلى المدرب عبر واتساب
-</button>
-
-<button onclick="location.reload()">🔄 إعادة الاختبار</button>
+<div class="footer">
+ 👨‍🏫 المدرب: محمد طه عطا المنان<br>
+ 🇬🇧 English Together<br>
+ Learn • Practice • Speak
 </div>
-
-<footer>
-👨‍🏫 المدرب: محمد طه عطا المنان
-<br>English Together ❤️
-</footer>
 </div>
 
 <script>
+const PHONE="249999240574";
+
 const data=[
 {
-q:"اختر الضمير الذي يعني (أنا)",
-t:"I = ?",
-o:["You","I","He","They"],
-a:1,
-why:"I تعني أنا."
+q:"He ___ football every day.",
+a:["Play","Plays","Playing","Played"],c:1,
+why:"مع He نضيف غالباً S للفعل: He plays.",
+hint:"انتبه إلى الضمير المستخدم في بداية الجملة."
 },
 {
-q:"أكمل الجملة:",
-t:"I ___ a student.",
-o:["Is","Are","Am","Be"],
-a:2,
-why:"نستخدم AM مع الضمير I."
+q:"I ___ English every morning.",
+a:["Studies","Study","Studying","Studys"],c:1,
+why:"مع I نستخدم الفعل بصورته الأساسية: Study.",
+hint:"I من الضمائر التي لا نضيف معها S."
 },
 {
-q:"اختر الإجابة الصحيحة:",
-t:"She ___ beautiful.",
-o:["Am","Are","Is","Be"],
-a:2,
-why:"نستخدم IS مع She."
+q:"She ___ coffee every morning.",
+a:["Drink","Drinks","Drinking","Drank"],c:1,
+why:"مع She نضيف S: She drinks.",
+hint:"لاحظ أن الفاعل مفرد غائب."
 },
 {
-q:"ما معنى الضمير He؟",
-t:"He = ?",
-o:["هي","نحن","هو","هم"],
-a:2,
-why:"He يستخدم للإشارة إلى هو."
+q:"They ___ to school every day.",
+a:["Goes","Going","Go","Gone"],c:2,
+why:"مع They نستخدم الفعل الأساسي Go.",
+hint:"They لا يحتاج إلى إضافة S للفعل."
 },
 {
-q:"أكمل الجملة:",
-t:"They ___ friends.",
-o:["Is","Am","Are","Be"],
-a:2,
-why:"نستخدم ARE مع They."
+q:"He ___ like tea.",
+a:["Don't","Doesn't","Isn't","Aren't"],c:1,
+why:"نستخدم Doesn't مع He في النفي.",
+hint:"اختر أداة النفي المناسبة لضمير He."
 },
 {
-q:"أي ضمير يأتي معه AM؟",
-t:"___ am happy.",
-o:["He","I","They","She"],
-a:1,
-why:"I am هي الصيغة الصحيحة."
+q:"___ you speak English?",
+a:["Does","Is","Do","Are"],c:2,
+why:"نستخدم Do مع You في السؤال بالمضارع البسيط.",
+hint:"تذكر قاعدة تكوين السؤال مع You."
 },
 {
-q:"اختر الجملة الصحيحة:",
-t:"Choose the correct sentence.",
-o:[
-"I is happy.",
-"She are happy.",
-"They am happy.",
-"We are happy."
-],
-a:3,
-why:"We are هي الصيغة الصحيحة."
+q:"She ___ TV every evening.",
+a:["Watch","Watchs","Watches","Watching"],c:2,
+why:"الفعل Watch ينتهي بـ ch، لذلك نضيف es.",
+hint:"انتبه إلى نهاية الفعل."
 },
 {
-q:"ما معنى We؟",
-t:"We = ?",
-o:["أنا","أنت","نحن","هم"],
-a:2,
-why:"We تعني نحن."
+q:"أي جملة صحيحة؟",
+a:[
+"He don't work.",
+"He doesn't works.",
+"He doesn't work.",
+"He not work."
+],c:2,
+why:"بعد Doesn't يأتي الفعل في صورته الأساسية دون S.",
+hint:"راجع تركيب النفي مع He."
 },
 {
-q:"أكمل الجملة:",
-t:"He ___ a teacher.",
-o:["Are","Am","Is","Be"],
-a:2,
-why:"نستخدم IS مع He."
+q:"ما معنى الجملة: I wake up early?",
+a:[
+"أنا أنام مبكراً",
+"أنا أستيقظ مبكراً",
+"أنا أعمل مبكراً",
+"أنا أدرس مبكراً"
+],c:1,
+why:"Wake up تعني يستيقظ أو أستيقظ حسب الضمير.",
+hint:"فكر في أول نشاط نقوم به بعد النوم."
 },
 {
-q:"اختر الترجمة الصحيحة:",
-t:"أنا لست متعباً.",
-o:[
-"I am not tired.",
-"I is not tired.",
-"I are tired.",
-"I not am tired."
-],
-a:0,
-why:"I am not tired تعني أنا لست متعباً."
+q:"اختر السؤال الصحيح: هل هي تحب القهوة؟",
+a:[
+"Do she like coffee?",
+"Does she likes coffee?",
+"Does she like coffee?",
+"Is she like coffee?"
+],c:2,
+why:"Does + She + الفعل الأساسي Like.",
+hint:"ابدأ السؤال بأداة السؤال المناسبة لـ She."
 }
 ];
 
-let index=0,score=0,studentName="",locked=false;
-let answers=[];
+let index=0,score=0,answers=[],time=30,timer=null;
+let locked=false,student="",finished=false;
 
-function startQuiz(){
-studentName=document.getElementById("student").value.trim();
-if(!studentName){
-alert("من فضلك اكتب اسمك أولاً");
-return;
+function beep(freq=800,duration=.18){
+ try{
+ let ctx=new(window.AudioContext||window.webkitAudioContext)();
+ let o=ctx.createOscillator(),g=ctx.createGain();
+ o.connect(g);g.connect(ctx.destination);
+ o.frequency.value=freq;
+ g.gain.value=.12;
+ o.start();o.stop(ctx.currentTime+duration);
+ }catch(e){}
 }
-document.getElementById("start").style.display="none";
-document.getElementById("game").style.display="block";
-showQuestion();
+function celebrate(){
+ beep(880,.12);
+ setTimeout(()=>beep(1100,.18),140);
 }
-
-function showQuestion(){
-locked=false;
-let q=data[index];
-
-document.getElementById("counter").textContent=
-"السؤال "+(index+1)+" من 10";
-
-document.getElementById("points").textContent=
-"⭐ "+score;
-
-document.getElementById("bar").style.width=
-(index/10*100)+"%";
-
-document.getElementById("question").textContent=q.q;
-document.getElementById("translation").textContent=q.t;
-
-document.getElementById("feedback").style.display="none";
-
-let area=document.getElementById("options");
-area.innerHTML="";
-
-q.o.forEach((op,j)=>{
-let btn=document.createElement("button");
-btn.className="option";
-btn.textContent=String.fromCharCode(65+j)+". "+op;
-btn.onclick=()=>choose(j,btn);
-area.appendChild(btn);
-});
-
-document.getElementById("next").disabled=true;
-document.getElementById("next").textContent=
-index===9?"🏆 عرض النتيجة":"السؤال التالي ➡️";
+function startGame(){
+ student=document.getElementById("name").value.trim();
+ if(!student){alert("اكتب اسمك أولاً!");return;}
+ document.getElementById("start").style.display="none";
+ document.getElementById("game").style.display="block";
+ loadQuestion();
 }
-
-function bell(){
-try{
-let ctx=new(window.AudioContext||window.webkitAudioContext)();
-let osc=ctx.createOscillator();
-let gain=ctx.createGain();
-osc.connect(gain);
-gain.connect(ctx.destination);
-osc.type="sine";
-osc.frequency.setValueAtTime(850,ctx.currentTime);
-osc.frequency.setValueAtTime(1100,ctx.currentTime+.12);
-gain.gain.setValueAtTime(.15,ctx.currentTime);
-gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.35);
-osc.start();
-osc.stop(ctx.currentTime+.36);
-}catch(e){}
+function loadQuestion(){
+ locked=false;time=30;
+ let q=data[index];
+ document.getElementById("number").textContent=`السؤال ${index+1}/10`;
+ document.getElementById("points").textContent=score;
+ document.getElementById("time").textContent=time;
+ document.getElementById("bar").style.width=(index/10*100)+"%";
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("hint").style.display="none";
+ document.getElementById("feedback").style.display="none";
+ document.getElementById("next").style.display="none";
+ let box=document.getElementById("options");
+ box.innerHTML="";
+ q.a.forEach((a,i)=>{
+ let b=document.createElement("button");
+ b.className="option";
+ b.textContent=["A","B","C","D"][i]+" - "+a;
+ b.onclick=()=>answer(i);
+ box.appendChild(b);
+ });
+ clearInterval(timer);
+ timer=setInterval(()=>{
+ time--;
+ document.getElementById("time").textContent=time;
+ if(time<=0){
+ clearInterval(timer);
+ if(!locked)answer(-1);
+ }
+ },1000);
 }
-
-function choose(j,btn){
-if(locked)return;
-locked=true;
-
-let q=data[index];
-let buttons=document.querySelectorAll(".option");
-
-buttons.forEach((b,k)=>{
-b.disabled=true;
-if(k===q.a)b.classList.add("correct");
-});
-
-let feedback=document.getElementById("feedback");
-
-if(j===q.a){
-score++;
-bell();
-feedback.style.background="#d8f8e3";
-feedback.style.color="#08753c";
-feedback.innerHTML="✅ إجابة صحيحة! أحسنت يا بطل!<br>💡 "+q.why;
-}else{
-btn.classList.add("wrong");
-feedback.style.background="#ffe1e1";
-feedback.style.color="#a92323";
-feedback.innerHTML="❌ إجابة غير صحيحة، حاول مرة أخرى في السؤال القادم.<br>💡 "+q.why;
+function showHint(){
+ let h=document.getElementById("hint");
+ h.textContent="💡 تلميح: "+data[index].hint;
+ h.style.display="block";
+ beep(500,.12);
 }
+function answer(choice){
+ if(locked)return;
+ locked=true;
+ clearInterval(timer);
+ let q=data[index],correct=choice===q.c;
+ answers.push(choice);
+ if(correct){score+=10;celebrate();}
+ else beep(240,.25);
 
-answers.push(j);
-feedback.style.display="block";
+ let buttons=document.querySelectorAll(".option");
+ buttons.forEach((b,i)=>{
+ b.disabled=true;
+ if(i===q.c)b.classList.add("good");
+ else if(i===choice)b.classList.add("bad");
+ });
 
-document.getElementById("points").textContent="⭐ "+score;
-document.getElementById("next").disabled=false;
-document.getElementById("bar").style.width=
-((index+1)/10*100)+"%";
+ let f=document.getElementById("feedback");
+ f.style.display="block";
+ f.style.background=correct?"#dcf8e6":"#ffe8e8";
+ f.style.color=correct?"#087449":"#a12d2d";
+ f.innerHTML=correct?
+ "🎉 أحسنت! إجابة صحيحة +10 نقاط<br>"+q.why:
+ (choice===-1?"⏰ انتهى الوقت!":"❌ إجابة غير صحيحة.")+
+ "<br>الإجابة الصحيحة: "+q.a[q.c]+"<br>"+q.why;
+
+ document.getElementById("points").textContent=score;
+ let next=document.getElementById("next");
+ next.style.display="block";
+ next.textContent=index===9?"🏆 إنهاء الاختبار":"السؤال التالي ←";
+
+ // بعد اختيار إجابة السؤال الأخير يتم إنهاء الاختبار وفتح واتساب
+ if(index===data.length-1){
+   finish(true);
+ }
 }
-
 function nextQuestion(){
-if(!locked)return;
-index++;
-if(index<data.length){
-showQuestion();
-}else{
-showResult();
+ if(index>=data.length-1)return;
+ index++;
+ loadQuestion();
 }
+function finish(autoSend){
+ if(finished)return;
+ finished=true;
+ clearInterval(timer);
+
+ document.getElementById("game").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("finalScore").textContent=score+"/100";
+
+ let grade=score===100?"👑 بطل الإنجليزية":
+ score>=80?"🌟 ممتاز جداً":
+ score>=60?"👏 جيد جداً":
+ score>=50?"👍 جيد":
+ "💪 استمر في التدريب";
+
+ document.getElementById("grade").textContent=grade;
+ document.getElementById("summary").textContent=
+ "المتدرب: "+student+" | الإجابات الصحيحة: "+(score/10)+" من 10";
+ document.getElementById("finalBar").style.width=score+"%";
+
+ if(score>=80)celebrate();
+
+ if(autoSend){
+   // يفتح واتساب مباشرة بعد اختيار آخر إجابة
+   sendResult();
+ }
 }
-
-function showResult(){
-document.getElementById("game").style.display="none";
-document.getElementById("result").style.display="block";
-
-document.getElementById("studentResult").textContent=
-"الطالب: "+studentName;
-
-document.getElementById("finalScore").textContent=
-score+" / 10";
-
-document.getElementById("percentage").textContent=
-"نسبة النجاح: "+(score*10)+"%";
-
-let message="";
-if(score>=8)message="🌟 ممتاز! أنت تتقدم بشكل رائع!";
-else if(score>=5)message="👏 جيد جداً! واصل التدريب والممارسة.";
-else message="💪 لا تستسلم! راجع المحاضرة وحاول مرة أخرى.";
-
-document.getElementById("message").textContent=message;
-window.scrollTo({top:0,behavior:"smooth"});
+function showReview(){
+ let box=document.getElementById("reviewList");
+ box.innerHTML="";
+ data.forEach((q,i)=>{
+ let ok=answers[i]===q.c;
+ let d=document.createElement("div");
+ d.className="review-item";
+ let yourAnswer=answers[i]===-1?"لم تجب":q.a[answers[i]];
+ d.innerHTML=
+ `<b>${i+1}. ${q.q}</b>
+ <p>${ok?"✅ إجابة صحيحة":"❌ إجابة خاطئة"}</p>
+ <p>إجابتك: ${yourAnswer}</p>
+ <p>الإجابة الصحيحة: <b>${q.a[q.c]}</b></p>
+ <p class="small">${q.why}</p>`;
+ box.appendChild(d);
+ });
+ document.getElementById("review").style.display="block";
+ document.getElementById("review").scrollIntoView({behavior:"smooth"});
 }
-
 function sendResult(){
+ let correct=answers.filter((a,i)=>a===data[i].c).length;
+ let msg=
+ "🇬🇧 English Together\n"+
+ "📚 اختبار المحاضرة الثالثة: Present Simple\n"+
+ "👤 اسم المتدرب: "+student+"\n"+
+ "🏆 النتيجة: "+score+" من 100\n"+
+ "📊 الإجابات الصحيحة: "+correct+" من 10\n"+
+ "📈 النسبة: "+score+"%\n"+
+ "━━━━━━━━━━━━━━\n";
 
-const phone="249999240574";
+ data.forEach((q,i)=>{
+ msg+=(i+1)+". "+(answers[i]===q.c?"✅ صحيح":"❌ خطأ")+
+ "\nالسؤال: "+q.q+
+ "\nإجابتي: "+(answers[i]===-1?"لم أجب":q.a[answers[i]])+
+ "\nالصحيح: "+q.a[q.c]+"\n\n";
+ });
 
-const message=
-"🇬🇧 English Together\n"+
-"📚 اختبار المحاضرة الثانية\n"+
-"━━━━━━━━━━━━━━\n"+
-"👤 اسم الطالب: "+studentName+"\n"+
-"🏆 النتيجة: "+score+" من 10\n"+
-"📊 النسبة: "+(score*10)+"%\n"+
-"✅ الصحيحة: "+score+"\n"+
-"❌ الخاطئة: "+(10-score)+"\n"+
-"━━━━━━━━━━━━━━\n"+
-"👨‍🏫 المدرب: محمد طه عطا المنان\n"+
-"شكراً لمشاركتك ❤️";
+ msg+="━━━━━━━━━━━━━━\n"+
+ "👨‍🏫 المدرب: محمد طه عطا المنان\n"+
+ "🇬🇧 English Together\n"+
+ "Learn • Practice • Speak";
 
-window.open(
-"https://wa.me/"+phone+"?text="+encodeURIComponent(message),
-"_blank"
-);
+ let url="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+ document.getElementById("sendStatus").textContent=
+ "📲 تم تجهيز نتيجتك. إذا لم يفتح واتساب اضغط زر الإرسال.";
+
+ window.open(url,"_blank");
+
+ // بديل في حال منع المتصفح فتح نافذة جديدة
 }
 </script>
 </body>
