@@ -3,308 +3,326 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>English Together Challenge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Together - Travel & Shopping</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;padding:15px;
- font-family:Tahoma,Arial;
- background:linear-gradient(145deg,#06162e,#103d66,#08758a);
- color:#fff;
+ margin:0;padding:14px;
+ font-family:Tahoma,Arial,sans-serif;
+ background:linear-gradient(145deg,#07182e,#10446a,#087b83);
+ min-height:100vh;color:#fff;
 }
-.container{max-width:570px;margin:auto}
-.hero{text-align:center;padding:22px 10px}
+.container{max-width:550px;margin:auto}
+.header{text-align:center;padding:20px 5px}
 .logo{
- width:70px;height:70px;margin:auto;
+ width:75px;height:75px;margin:auto;
  display:grid;place-items:center;
- background:linear-gradient(135deg,#ffe59a,#d6a33d);
- border-radius:22px;font-size:36px;
+ background:linear-gradient(135deg,#ffe49b,#d6a23e);
+ border-radius:23px;font-size:38px;
  box-shadow:0 8px 25px #0005;
 }
-.hero h1{font-size:25px;margin:13px 0 4px}
-.hero h1 span{color:#ffda78}
-.hero p{color:#d3e3ef;font-size:13px}
+.header h1{font-size:25px;margin:13px 0 5px}
+.header h1 span{color:#ffda7b}
+.header p{color:#d2e3ef;font-size:13px}
 .tag{
- display:inline-block;border:1px solid #ffffff44;
- padding:8px 14px;border-radius:30px;
- color:#ffdc82;font-size:12px;margin-top:7px
+ display:inline-block;padding:8px 14px;
+ border:1px solid #ffffff55;border-radius:30px;
+ color:#ffdc86;font-size:12px;margin-top:8px
 }
 .card{
- background:#fff;color:#172c46;
- padding:23px;border-radius:23px;
- box-shadow:0 15px 35px #0004;
+ background:white;color:#18334c;
+ border-radius:23px;padding:22px;
+ box-shadow:0 12px 35px #0005;
 }
-h2{color:#075b78}
-.field{margin:15px 0}
-.field input{
- width:100%;padding:15px;border:2px solid #e1e9ef;
- border-radius:12px;font-size:16px;outline:none
+h2{color:#086b7c}
+.intro{color:#718095;font-size:14px;line-height:1.9}
+input[type=text]{
+ width:100%;padding:15px;border:2px solid #e0e8ef;
+ border-radius:12px;font-size:16px;outline:none;
+ margin-top:10px
 }
-.field input:focus{border-color:#078c9d}
+input:focus{border-color:#078a9c}
+.btn{
+ width:100%;padding:15px;border:0;
+ border-radius:13px;font-size:16px;
+ font-weight:bold;cursor:pointer;margin-top:17px
+}
+.primary{background:linear-gradient(100deg,#087e91,#075775);color:white}
+.next{background:linear-gradient(100deg,#0b9b75,#08745f);color:white}
 .progress-info{
  display:flex;justify-content:space-between;
- color:#718095;font-size:13px;margin:20px 0 8px
+ color:#708095;font-size:12px;margin:18px 0 8px
 }
-.progress{
- height:9px;background:#e9eef4;
- border-radius:20px;overflow:hidden
-}
-.bar{
- width:0;height:100%;
- background:linear-gradient(90deg,#08a77a,#42d4b0);
- transition:.4s
-}
-.question{margin-top:23px}
-.qnumber{
- color:#087c92;font-weight:bold;font-size:13px
-}
-.qtext{
- font-size:19px;font-weight:bold;
- line-height:1.8;margin:14px 0;
- direction:ltr;text-align:left;color:#123d61
+.progress{height:9px;background:#e9eef4;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#0aaa7c,#5cdbb1);transition:.4s}
+.qnumber{color:#07859a;font-size:13px;font-weight:bold}
+.question-text{
+ direction:ltr;text-align:left;
+ color:#123e60;font-weight:bold;
+ font-size:19px;line-height:1.8;margin:15px 0
 }
 .options{display:grid;gap:10px}
 .option{
  display:flex;align-items:center;gap:10px;
- padding:15px;border:2px solid #e4eaf0;
- border-radius:13px;background:#fff;
- cursor:pointer;font-size:15px;
+ padding:13px;border:2px solid #e4ebf0;
+ border-radius:12px;background:#fff;
+ cursor:pointer;text-align:right;font-size:14px;
  transition:.2s
 }
-.option:hover{border-color:#1595a8}
-.option.selected{
- border-color:#078e79;background:#e9f8f1;
- color:#08785f;font-weight:bold
-}
-.option.correct{
- background:#dcf8e9;border-color:#13a56e;color:#087747
-}
-.option.wrong{
- background:#fff0ee;border-color:#e66c5c;color:#bd4538
-}
-.option.disabled{cursor:default}
+.option:active{transform:scale(.98)}
+.option.correct{background:#e0f7e9;border-color:#13a36c;color:#087447}
+.option.wrong{background:#fff0ee;border-color:#dc6959;color:#b63d32}
+.option:disabled{opacity:1}
 .letter{
- width:29px;height:29px;display:grid;
- place-items:center;background:#edf3f8;
- border-radius:9px;font-weight:bold;color:#42617b
+ width:29px;height:29px;flex-shrink:0;
+ display:grid;place-items:center;
+ background:#edf3f7;border-radius:9px;
+ font-weight:bold
 }
 .feedback{
- display:none;padding:14px;border-radius:12px;
+ display:none;padding:13px;border-radius:12px;
  margin-top:15px;text-align:center;line-height:1.8;
  font-size:14px
 }
-.feedback.good{display:block;background:#e5f8ee;color:#08764e}
-.feedback.bad{display:block;background:#fff0ed;color:#b54737}
-.btn{
- width:100%;padding:16px;border:0;
- border-radius:13px;font-size:16px;
- font-weight:bold;cursor:pointer;margin-top:18px
-}
-.primary{background:linear-gradient(100deg,#087b91,#075779);color:white}
-.next{background:linear-gradient(100deg,#0a9b76,#087c67);color:white;display:none}
-.secondary{background:#eaf0f5;color:#23435d}
+.feedback.good{display:block;background:#e6f8ee;color:#08764f}
+.feedback.bad{display:block;background:#fff0ed;color:#ad4235}
 .result{
- display:none;text-align:center;padding:25px 17px;
- background:linear-gradient(145deg,#fff,#effaf5);
- color:#17364d;border-radius:20px;margin-top:15px;
- overflow:hidden;position:relative
+ display:none;background:#f0faf5;color:#183c43;
+ padding:22px;border-radius:18px;text-align:center
 }
-.trophy{font-size:75px;animation:bounce 1s infinite alternate}
-@keyframes bounce{to{transform:translateY(-12px) rotate(5deg)}}
-.final-score{
- font-size:57px;font-weight:bold;color:#087e78;margin:15px
+.trophy{font-size:65px;animation:bounce .8s infinite alternate}
+@keyframes bounce{to{transform:translateY(-10px) rotate(5deg)}}
+.score{font-size:50px;font-weight:bold;color:#087d78;margin:12px}
+.wa{
+ background:#20b96b;color:white;
+ border:0;width:100%;padding:16px;
+ border-radius:13px;font-size:16px;font-weight:bold;
+ cursor:pointer;margin-top:16px
 }
-.result h2{color:#08775d}
-.result p{line-height:1.9;color:#526b77}
-.wa{background:#20b96b;color:white}
-.footer{text-align:center;padding:22px 5px;color:#c9d8e7;font-size:12px;line-height:2}
-.footer strong{color:#ffdc82}
-#confetti{
- position:fixed;inset:0;width:100%;height:100%;
- pointer-events:none;z-index:10
-}
-.hidden{display:none!important}
+.footer{text-align:center;color:#c8d8e7;font-size:12px;line-height:2;padding:20px}
+.footer strong{color:#ffdc7c}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
 </style>
 </head>
 <body>
 <canvas id="confetti"></canvas>
 
 <div class="container">
-<header class="hero">
- <div class="logo">📚</div>
+
+<header class="header">
+ <div class="logo">🌍</div>
  <h1>ENGLISH <span>TOGETHER</span></h1>
  <p>LEARN • PRACTICE • SPEAK</p>
- <div class="tag">💼 ENGLISH FOR WORK & STUDY</div>
+ <div class="tag">✈️ TRAVEL & SHOPPING 🛍️</div>
 </header>
 
-<div class="card" id="startCard">
- <h2>🎯 تحدي المحاضرة الأولى</h2>
- <p style="color:#718095;line-height:1.9;font-size:14px">
- أهلاً بك في تحدي اللغة الإنجليزية! اختبر معلوماتك في 10 أسئلة ممتعة، واحصل على نتيجتك وشاهد احتفال النجاح.
+<div class="card" id="start">
+ <h2>🎯 تحدي السفر والتسوق</h2>
+ <p class="intro">
+ مرحباً بك في اختبار اليوم! ❤️
+ اختبر مهاراتك في الكلمات والجمل الإنجليزية المستخدمة أثناء السفر والتسوق.
+ أجب عن 10 أسئلة واحصل على نتيجتك النهائية.
  </p>
- <div class="field">
-  <label>👤 اسم الطالب</label>
-  <input id="student" placeholder="اكتب اسمك هنا">
- </div>
- <button class="btn primary" onclick="startQuiz()">🚀 ابدأ التحدي</button>
+ <label><b>👤 اسم الطالب:</b></label>
+ <input type="text" id="student" placeholder="اكتب اسمك هنا...">
+ <button class="btn primary" onclick="startTest()">🚀 ابدأ الاختبار</button>
+ <p class="intro" style="text-align:center">10 أسئلة • سؤال واحد في كل شاشة</p>
 </div>
 
-<div class="card hidden" id="quizCard">
+<div class="card" id="quiz" style="display:none">
  <div class="progress-info">
   <span id="counter">السؤال 1 من 10</span>
   <span id="percent">10%</span>
  </div>
  <div class="progress"><div class="bar" id="bar"></div></div>
-
- <div class="question">
-  <div class="qnumber" id="qnumber">QUESTION 01</div>
-  <div class="qtext" id="qtext"></div>
-  <div class="options" id="options"></div>
-  <div class="feedback" id="feedback"></div>
- </div>
-
- <button class="btn next" id="nextBtn" onclick="nextQuestion()">
- السؤال التالي ←
- </button>
+ <div class="qnumber" id="qnumber">QUESTION 01</div>
+ <div class="question-text" id="question"></div>
+ <div class="options" id="options"></div>
+ <div class="feedback" id="feedback"></div>
+ <button class="btn next" id="next" style="display:none" onclick="nextQuestion()">السؤال التالي ←</button>
 </div>
 
 <div class="result" id="result">
  <div class="trophy" id="trophy">🏆</div>
- <h2 id="finalTitle">أحسنت!</h2>
- <div class="final-score" id="finalScore">10/10</div>
- <h3 id="finalMessage"></h3>
- <p id="finalDetails"></p>
- <button class="btn wa" onclick="sendResult()">📲 إرسال النتيجة إلى المدرب</button>
- <button class="btn secondary" onclick="location.reload()">🔄 إعادة الاختبار</button>
+ <h2>🎉 انتهى الاختبار!</h2>
+ <div id="studentResult"></div>
+ <div class="score" id="score"></div>
+ <h3 id="message"></h3>
+ <p id="details"></p>
+ <p style="font-size:13px;color:#617879">
+ جاري فتح واتساب لإرسال نتيجتك إلى المدرب...
+ </p>
+ <button class="wa" onclick="sendWhatsApp()">📲 فتح واتساب وإرسال النتيجة</button>
 </div>
 
 <footer class="footer">
  <strong>ENGLISH TOGETHER ❤️</strong><br>
  منصة البرامج التخصصية<br>
- إعداد وتقديم المدرب محمد طه عطا المنان
+ المدرب محمد طه عطا المنان
 </footer>
 </div>
 
 <script>
 const questions=[
-{q:"What does 'I am at work' mean?",o:["أنا في المنزل","أنا في العمل","أنا في المدرسة"],a:1},
-{q:"ما معنى كلمة Meeting؟",o:["اجتماع","كتاب","مساعدة"],a:0},
-{q:"I need your help تعني:",o:["أريد كتابك","أنا مشغول","أحتاج مساعدتك"],a:2},
-{q:"كيف تقول: أنا طالب؟",o:["I am a teacher","I am a student","I am at work"],a:1},
-{q:"What does 'I am busy now' mean?",o:["أنا مشغول الآن","أنا طالب الآن","أنا سعيد الآن"],a:0},
-{q:"ما معنى Lesson؟",o:["مكتب","اجتماع","درس"],a:2},
-{q:"كيف تقول: أنا لا أفهم؟",o:["I understand","I don't understand","I need help"],a:1},
-{q:"I will call you later تعني:",o:["سأتصل بك لاحقاً","سأدرس معك","أنا في العمل"],a:0},
-{q:"ما معنى Teacher؟",o:["طالب","معلم","مدير"],a:1},
-{q:"أكمل: I am learning ______.",o:["Office","Meeting","English"],a:2}
+ {
+  q:"What does 'I want to travel' mean?",
+  o:["أريد السفر","أريد النوم","أريد الطعام"],
+  a:0
+ },
+ {
+  q:"كيف تقول: أين المطار؟",
+  o:["Where is my hotel?","Where is the airport?","How much is this?"],
+  a:1
+ },
+ {
+  q:"What does 'I have a ticket' mean?",
+  o:["أحتاج سيارة","لدي تذكرة","أريد شراء حقيبة"],
+  a:1
+ },
+ {
+  q:"كيف تقول: أحتاج سيارة أجرة؟",
+  o:["I need a taxi","I need a ticket","I want a hotel"],
+  a:0
+ },
+ {
+  q:"What does 'How much is this?' mean?",
+  o:["أين هذا؟","ما اسم هذا؟","بكم هذا؟"],
+  a:2
+ },
+ {
+  q:"كيف تقول: أريد شراء هذا؟",
+  o:["I want to buy this","I want to sell this","I have this"],
+  a:0
+ },
+ {
+  q:"What does 'It is too expensive' mean?",
+  o:["إنه رخيص جداً","إنه غالي جداً","إنه جميل"],
+  a:1
+ },
+ {
+  q:"كيف تسأل عن مقاس آخر؟",
+  o:["Do you have another size?","Where is the airport?","Can I have a taxi?"],
+  a:0
+ },
+ {
+  q:"What does 'Passport' mean?",
+  o:["تذكرة","فندق","جواز سفر"],
+  a:2
+ },
+ {
+  q:"كيف تقول: هل يمكنني الدفع بالبطاقة؟",
+  o:["Can I pay by card?","Can I travel today?","How much is the ticket?"],
+  a:0
+ }
 ];
 
-let current=0;
+let index=0;
 let score=0;
-let answers=[];
 let studentName="";
-let locked=false;
+let answered=false;
+let whatsappOpened=false;
 let audioContext;
 
-function sound(correct){
+function playSound(correct){
  try{
-  audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+  audioContext=audioContext||
+   new(window.AudioContext||window.webkitAudioContext)();
   if(audioContext.state==="suspended")audioContext.resume();
 
-  const notes=correct?[660,880,1175]:[240];
+  const notes=correct?[660,880,1175]:[230];
   notes.forEach((freq,i)=>{
    const osc=audioContext.createOscillator();
    const gain=audioContext.createGain();
    osc.connect(gain);gain.connect(audioContext.destination);
    osc.type="sine";
    osc.frequency.value=freq;
-   const start=audioContext.currentTime+i*.13;
-   gain.gain.setValueAtTime(.001,start);
-   gain.gain.exponentialRampToValueAtTime(.18,start+.025);
-   gain.gain.exponentialRampToValueAtTime(.001,start+.22);
-   osc.start(start);osc.stop(start+.23);
+   const t=audioContext.currentTime+i*.12;
+   gain.gain.setValueAtTime(.001,t);
+   gain.gain.exponentialRampToValueAtTime(.16,t+.03);
+   gain.gain.exponentialRampToValueAtTime(.001,t+.25);
+   osc.start(t);osc.stop(t+.26);
   });
  }catch(e){}
 }
 
-function startQuiz(){
+function startTest(){
  studentName=document.getElementById("student").value.trim();
- if(!studentName){alert("اكتب اسمك أولاً ❤️");return}
- document.getElementById("startCard").classList.add("hidden");
- document.getElementById("quizCard").classList.remove("hidden");
+ if(!studentName){
+  alert("من فضلك اكتب اسمك أولاً ❤️");
+  return;
+ }
+ document.getElementById("start").style.display="none";
+ document.getElementById("quiz").style.display="block";
  showQuestion();
 }
 
 function showQuestion(){
- locked=false;
- const q=questions[current];
- document.getElementById("counter").innerText=
- "السؤال "+(current+1)+" من 10";
- document.getElementById("percent").innerText=
- Math.round((current+1)/10*100)+"%";
+ answered=false;
+ const q=questions[index];
+ document.getElementById("counter").textContent=
+ "السؤال "+(index+1)+" من 10";
+ document.getElementById("percent").textContent=
+ Math.round((index+1)*10)+"%";
  document.getElementById("bar").style.width=
- ((current+1)/10*100)+"%";
- document.getElementById("qnumber").innerText=
- "QUESTION "+String(current+1).padStart(2,"0");
- document.getElementById("qtext").innerText=q.q;
+ ((index+1)*10)+"%";
+ document.getElementById("qnumber").textContent=
+ "QUESTION "+String(index+1).padStart(2,"0");
+ document.getElementById("question").textContent=q.q;
 
- const options=document.getElementById("options");
- options.innerHTML="";
+ const box=document.getElementById("options");
+ box.innerHTML="";
  q.o.forEach((op,i)=>{
-  const label=document.createElement("label");
-  label.className="option";
-  label.innerHTML=
-   '<span class="letter">'+String.fromCharCode(65+i)+'</span>'+
-   '<span></span>';
-  label.querySelector("span:last-child").innerText=op;
-  label.onclick=()=>selectAnswer(i);
-  options.appendChild(label);
+  const b=document.createElement("button");
+  b.className="option";
+  const letter=document.createElement("span");
+  letter.className="letter";
+  letter.textContent=String.fromCharCode(65+i);
+  const txt=document.createElement("span");
+  txt.textContent=op;
+  b.append(letter,txt);
+  b.onclick=()=>choose(i,b);
+  box.appendChild(b);
  });
 
- const feedback=document.getElementById("feedback");
- feedback.className="feedback";
- feedback.innerText="";
- document.getElementById("nextBtn").style.display="none";
- document.getElementById("nextBtn").innerText=
- current===9?"🏆 عرض النتيجة والاحتفال":"السؤال التالي ←";
+ document.getElementById("feedback").className="feedback";
+ document.getElementById("feedback").textContent="";
+ document.getElementById("next").style.display="none";
 }
 
-function selectAnswer(index){
- if(locked)return;
- locked=true;
+function choose(choice,button){
+ if(answered)return;
+ answered=true;
+ const q=questions[index];
+ const correct=choice===q.a;
 
- const q=questions[current];
- const correct=index===q.a;
- answers.push(index);
  if(correct)score++;
 
- sound(correct);
-
- const all=document.querySelectorAll(".option");
- all.forEach((el,i)=>{
-  el.classList.add("disabled");
-  if(i===q.a)el.classList.add("correct");
-  if(i===index&&!correct)el.classList.add("wrong");
+ document.querySelectorAll(".option").forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.a)b.classList.add("correct");
  });
+ if(!correct)button.classList.add("wrong");
 
  const feedback=document.getElementById("feedback");
  if(correct){
   feedback.className="feedback good";
-  feedback.innerHTML="🎉 ممتاز! إجابة صحيحة 👏";
+  feedback.textContent="🎉 ممتاز! إجابة صحيحة!";
  }else{
   feedback.className="feedback bad";
-  feedback.innerHTML="💡 لا بأس! الإجابة الصحيحة: <b>"+
-  q.o[q.a]+"</b>";
+  feedback.textContent="💡 الإجابة الصحيحة: "+q.o[q.a];
  }
+ playSound(correct);
 
- document.getElementById("nextBtn").style.display="block";
+ const next=document.getElementById("next");
+ next.style.display="block";
+ next.textContent=index===9?"🏆 عرض النتيجة":"السؤال التالي ←";
 }
 
 function nextQuestion(){
- if(!locked)return;
- current++;
- if(current<questions.length){
+ if(!answered)return;
+ index++;
+ if(index<questions.length){
   showQuestion();
  }else{
   showResult();
@@ -312,105 +330,101 @@ function nextQuestion(){
 }
 
 function showResult(){
- document.getElementById("quizCard").classList.add("hidden");
+ document.getElementById("quiz").style.display="none";
  const result=document.getElementById("result");
  result.style.display="block";
 
- document.getElementById("finalScore").innerText=score+"/10";
+ document.getElementById("studentResult").textContent=
+ "👤 الطالب: "+studentName;
+ document.getElementById("score").textContent=score+"/10";
 
- let title,message,trophy;
+ let msg="",trophy="";
  if(score===10){
-  title="الدرجة الكاملة!";
-  message="أنت أسطورة الإنجليزية! 🏆";
+  msg="عبقري! الدرجة الكاملة! 🏆";
   trophy="🏆";
  }else if(score>=8){
-  title="أداء رائع!";
-  message="ممتاز جداً! أنت تتقدم بثقة 🌟";
+  msg="ممتاز جداً! استمر في التقدم! 🌟";
   trophy="🥇";
  }else if(score>=6){
-  title="أحسنت!";
-  message="نتيجة جميلة، واصل التعلم 👏";
+  msg="أحسنت! نتيجة جميلة! 👏";
   trophy="🥈";
  }else if(score>=4){
-  title="بداية جيدة!";
-  message="التدريب يصنع الفرق، لا تستسلم ❤️";
+  msg="بداية جيدة، واصل التدريب! 💪";
   trophy="🥉";
  }else{
-  title="رحلة التعلم بدأت!";
-  message="راجع المحاضرة وحاول مرة أخرى 💪";
+  msg="لا تستسلم، حاول مرة أخرى! ❤️";
   trophy="🌱";
  }
 
- document.getElementById("finalTitle").innerText=title;
- document.getElementById("finalMessage").innerText=message;
- document.getElementById("trophy").innerText=trophy;
- document.getElementById("finalDetails").innerText=
- "الطالب: "+studentName+
- "\nالإجابات الصحيحة: "+score+
- "\nالإجابات الخاطئة: "+(10-score)+
- "\nشكراً لمشاركتك في English Together ❤️";
+ document.getElementById("message").textContent=msg;
+ document.getElementById("trophy").textContent=trophy;
+ document.getElementById("details").textContent=
+ "الإجابات الصحيحة: "+score+
+ " | الإجابات الخاطئة: "+(10-score);
 
- if(score>=8){
-  celebration();
-  sound(true);
-  setTimeout(()=>sound(true),500);
-  setTimeout(()=>sound(true),1000);
- }else{
-  sound(true);
- }
+ playSound(true);
+ celebration();
+
+ // تجهيز رسالة واتساب وفتحها تلقائياً
+ // قد يمنع المتصفح الفتح التلقائي، لذلك يوجد زر احتياطي.
+ setTimeout(()=>{
+  openWhatsApp();
+ },700);
 }
 
-function sendResult(){
- const msg=
- "🌟 ENGLISH TOGETHER 🌟\n"+
- "نتيجة اختبار المحاضرة الأولى\n"+
- "English for Work & Study\n\n"+
+function openWhatsApp(){
+ if(whatsappOpened)return;
+ whatsappOpened=true;
+ const message=
+ "🌍 ENGLISH TOGETHER 🌍\n"+
+ "اختبار المحاضرة الثانية: السفر والتسوق\n\n"+
  "👤 اسم الطالب: "+studentName+"\n"+
- "🏆 الدرجة: "+score+"/10\n"+
- "✅ الصحيحة: "+score+"\n"+
- "❌ الخاطئة: "+(10-score)+"\n\n"+
+ "🏆 الدرجة: "+score+" من 10\n"+
+ "📊 النسبة: "+(score*10)+"%\n"+
+ "✅ الإجابات الصحيحة: "+score+"\n"+
+ "❌ الإجابات الخاطئة: "+(10-score)+"\n\n"+
  "شكراً لمشاركتك ❤️\n"+
  "المدرب: محمد طه عطا المنان";
 
- window.open(
- "https://wa.me/249999240574?text="+encodeURIComponent(msg),
- "_blank"
- );
+ const url="https://wa.me/249999240574?text="+
+ encodeURIComponent(message);
+
+ window.location.href=url;
 }
 
-// 🎊 احتفال قصاصات ملونة
+function sendWhatsApp(){
+ whatsappOpened=false;
+ openWhatsApp();
+}
+
 function celebration(){
  const canvas=document.getElementById("confetti");
  const ctx=canvas.getContext("2d");
- canvas.width=window.innerWidth;
- canvas.height=window.innerHeight;
-
- const pieces=Array.from({length:160},()=>({
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+ const colors=["#ffd166","#06d6a0","#ef476f","#118ab2","#9b5de5"];
+ const pieces=Array.from({length:130},()=>({
   x:Math.random()*canvas.width,
   y:-Math.random()*canvas.height,
-  size:Math.random()*8+4,
-  speed:Math.random()*4+2,
-  angle:Math.random()*6,
-  spin:Math.random()*.12-.06,
-  color:["#ffd166","#06d6a0","#ef476f","#118ab2","#9b5de5"][Math.floor(Math.random()*5)]
+  s:Math.random()*7+3,
+  v:Math.random()*4+2,
+  c:colors[Math.floor(Math.random()*colors.length)],
+  a:Math.random()*6
  }));
-
  let frame=0;
  function draw(){
   ctx.clearRect(0,0,canvas.width,canvas.height);
   pieces.forEach(p=>{
-   p.y+=p.speed;
-   p.x+=Math.sin(p.angle)*1.5;
-   p.angle+=p.spin;
+   p.y+=p.v;p.a+=.04;
+   p.x+=Math.sin(p.a)*1.3;
+   ctx.fillStyle=p.c;
    ctx.save();
    ctx.translate(p.x,p.y);
-   ctx.rotate(p.angle);
-   ctx.fillStyle=p.color;
-   ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.65);
+   ctx.rotate(p.a);
+   ctx.fillRect(0,0,p.s,p.s*1.5);
    ctx.restore();
   });
-  frame++;
-  if(frame<220)requestAnimationFrame(draw);
+  if(++frame<180)requestAnimationFrame(draw);
   else ctx.clearRect(0,0,canvas.width,canvas.height);
  }
  draw();
